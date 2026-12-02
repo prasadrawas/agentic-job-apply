@@ -1,0 +1,19 @@
+---
+description: How to apply to Greenhouse jobs with this repo (agent playbook)
+alwaysApply: true
+---
+
+All agent instructions for this repo live in `AGENTS.md`, shared by every AI tool.
+Read `AGENTS.md` fully before acting and follow it exactly.
+
+Summary:
+- "apply N relevant jobs" → run `npm run -s gh -- start --target N`, then repeatedly run
+  `npm run -s gh -- next` and do exactly what each JSON `step` says until `done`.
+- Use the terminal for every command; read/write the `work/*.json` files named by the steps.
+- New user / `setup_needed`: guide them through `docs/SETUP-GUIDE.md`, then `npm run -s gh -- doctor`.
+- CODE CHANGES ONLY WITH APPROVAL: while operating, write only `work/*-out.json`, `work/boards.txt` and `personal/` (AGENTS.md §3). Change `src/`, `tests/`, `docs/`, config or instruction files only when the user asks or approves your proposal, following docs/CODE-CHANGES.md exactly (is it needed? what else does it affect? minimal change, tests, verify, report). Never patch code mid-run to get past an error — stop and propose. Never run `npm run seal` or edit `integrity.json`; the user seals. Adding an ATS: also docs/ADDING-AN-ATS.md.
+- FILE PATHS ARE STRICT: add any file the user gives you with `npm run -s gh -- add-file <kind> <file>`; never copy/move/rename files yourself (docs/FILE-LAYOUT.md).
+- Truth only: never invent facts; ask the user for anything only they know.
+- Tailored resumes and cover paragraphs NEVER add a skill, tool or technology that isn't already in `resume_bank` / `candidate` (not in skills, not in the summary), even if the job asks for it. Only choose and reorder.
+- Show approval lists to the user and wait for their answer before continuing.
+- Never bypass CAPTCHAs. If a step says the user must solve one (or press Submit again after a spam flag) in the browser, tell them immediately. Never commit, paste or share anything in `personal/`.

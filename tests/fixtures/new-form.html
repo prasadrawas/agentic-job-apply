@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Apply - New Greenhouse Form</title>
+  </head>
+  <body>
+    <main data-testid="application-form">
+      <h1>Senior Full Stack Engineer</h1>
+      <form id="new-greenhouse-form">
+        <label for="first_name">First Name</label>
+        <input id="first_name" name="first_name" type="text" required />
+
+        <label for="last_name">Last Name</label>
+        <input id="last_name" name="last_name" type="text" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="resume">Resume/CV</label>
+        <input id="resume" name="resume" type="file" />
+
+        <label for="question_102">How many years of experience do you have with React?</label>
+        <div class="select__control">
+          <input id="question_102" role="combobox" aria-label="React Experience" value="" />
+          <div id="react-options" style="display:none">
+            <div role="option" data-value="1">0-2 years</div>
+            <div role="option" data-value="2">3-5 years</div>
+            <div role="option" data-value="3">6+ years</div>
+          </div>
+        </div>
+
+        <label for="question_103">Will you now or in the future require visa sponsorship?</label>
+        <select id="question_103" name="question_103" required>
+          <option value="">Select...</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+
+        <label for="question_104">Why do you want to work at Acme?</label>
+        <textarea id="question_104" name="question_104" required></textarea>
+
+        <div id="conditional-wrap" style="display:none">
+          <label for="question_conditional">Conditional Required Field</label>
+          <input id="question_conditional" name="question_conditional" type="text" />
+        </div>
+
+        <button type="submit">Submit Application</button>
+      </form>
+      <div id="code-step" style="display:none">
+        <p>We sent a security code to your email. Enter the code to submit your application.</p>
+        <input id="security-code" name="security_code" type="text" />
+        <button id="verify-code" type="button">Submit</button>
+        <div id="code-error" role="alert"></div>
+      </div>
+      <div id="confirmation" style="display:none">
+        Thank you for applying! Your application has been submitted.
+      </div>
+    </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("captcha") === "1") {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.google.com/recaptcha/api2/bframe";
+        iframe.width = "300";
+        iframe.height = "300";
+        document.body.appendChild(iframe);
+      }
+      if (params.get("conditional") === "1") {
+        document.getElementById("question_103").addEventListener("change", () => {
+          document.getElementById("conditional-wrap").style.display = "block";
+          document.getElementById("question_conditional").setAttribute("required", "true");
+        });
+      }
+
+      const combo = document.getElementById("question_102");
+      const opts = document.getElementById("react-options");
+      combo.addEventListener("click", () => {
+        opts.style.display = "block";
+      });
+      for (const opt of opts.querySelectorAll('[role="option"]')) {
+        opt.addEventListener("click", () => {
+          combo.value = opt.textContent;
+          opts.style.display = "none";
+        });
+      }
+
+      document.getElementById("new-greenhouse-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (params.get("timeout") === "1") {
+          return;
+        }
+        if (params.get("aftercaptcha") === "1") {
+          // A CAPTCHA challenge appears instead of sending; the test plays the user solving it.
+          const f = document.createElement("iframe");
+          f.id = "cap";
+          f.src = "/hcaptcha.com/captcha/v1/challenge";
+          f.style.cssText = "width:300px;height:300px";
+          document.body.appendChild(f);
+          return;
+        }
+        document.getElementById("new-greenhouse-form").style.display = "none";
+        if (params.get("emailcode") === "1") {
+          document.getElementById("code-step").style.display = "block";
+          return;
+        }
+        document.getElementById("confirmation").style.display = "block";
+      });
+      document.getElementById("verify-code").addEventListener("click", () => {
+        if (document.getElementById("security-code").value === "ABCD1234") {
+          document.getElementById("code-step").style.display = "none";
+          document.getElementById("confirmation").style.display = "block";
+        } else {
+          document.getElementById("code-error").textContent = "Invalid code";
+        }
+      });
+    </script>
+  </body>
+</html>

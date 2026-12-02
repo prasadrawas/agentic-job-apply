@@ -1,0 +1,7 @@
+# Cursor's AI may not read or edit the tested code (AGENTS.md §3). It operates the tool
+# through the terminal and the work/*.json files only.
+src/
+tests/
+templates/
+integrity.json
+package-lock.json

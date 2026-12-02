@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  Fictional Naukri-style job page for tests (no real company or person). Mirrors the shape the
+  applier expects: Apply buttons by id, a chatbot drawer with bot/user messages, radio options,
+  a contenteditable text input and a Save button. ?state=apply|oneclick|external|applied|closed|expired|login
+  (expired: like Naukri, a search page with "Job you are looking for is expired." and no Apply button)
+  (oneclick: Apply with no chatbot, then a redirect to the homepage), ?q=unknown asks a question
+  nobody has answered, ?q=skippable starts with an optional text question that has a
+  "Skip this question" chip (skipping adds no reply bubble, like Naukri). Like Naukri, the real radio inputs sit off-screen; only their labels are visible.
+-->
+<html>
+<head><meta charset="utf-8"><title>Software Engineer - Acme Cloud</title>
+<style>.hidden{display:none} .ssrc__radio-btn-container input{position:absolute;left:-9999px}</style></head>
+<body>
+<h1>Software Engineer</h1>
+<div id="company">Acme Cloud</div>
+<div id="actions"></div>
+<div id="result"></div>
+<div class="chatbot_DrawerContentWrapper hidden" id="drawer">
+  <span class="crossIcon" id="close">x</span>
+  <ul id="msgs"></ul>
+  <div id="answer"></div>
+  <div class="sendMsg" id="save">Save</div>
+</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const state = params.get("state") || "apply";
+  // Like Naukri, "Applied" survives a reload.
+  let done = false;
+  try { done = sessionStorage.getItem("applied") === "1"; } catch { /* no storage on about:blank */ }
+  window.__applied = done;
+  const actions = document.getElementById("actions");
+  const drawer = document.getElementById("drawer");
+  const msgs = document.getElementById("msgs");
+  const answer = document.getElementById("answer");
+  if (state === "apply" || state === "oneclick") actions.innerHTML = done ? '<button id="already-applied">Applied</button>' : '<button id="apply-button">Apply</button>';
+  if (state === "external") actions.innerHTML = '<button id="company-site-button">Apply on company site</button>';
+  if (state === "applied") actions.innerHTML = '<button id="already-applied">Applied</button>';
+  if (state === "login") actions.innerHTML = '<button id="login-apply-button">Login to apply</button>';
+  if (state === "closed") actions.innerHTML = '<p>This job is no longer available</p>';
+  if (state === "expired") actions.innerHTML = '<p>Job you are looking for is expired.</p><p>There are similar jobs below you may consider to apply.</p>';
+
+  const questions = params.get("q") === "unknown"
+    ? [{ text: "What is your favourite colour?", kind: "radio", options: ["Blue", "Green"] }]
+    : params.get("q") === "skippable"
+    ? [
+        { text: "Are you comfortable with one round of F2F interview?", kind: "text", skip: true },
+        { text: "Have you worked with event-driven systems?", kind: "radio", options: ["Yes", "No"] },
+      ]
+    : [
+        { text: "Have you worked with event-driven systems?", kind: "radio", options: ["Yes", "No"] },
+        { text: "Describe your largest TypeScript project in one line.", kind: "text" },
+      ];
+  let current = 0;
+
+  function ask() {
+    const q = questions[current];
+    msgs.insertAdjacentHTML("beforeend", `<li class="botItem"><div class="botMsg"><span>${q.text}</span></div></li>`);
+    if (q.kind === "radio") {
+      answer.innerHTML = q.options
+        .map((o, i) => `<div class="ssrc__radio-btn-container"><input type="radio" name="r" id="opt${current}_${i}" value="${o}"><label for="opt${current}_${i}">${o}</label></div>`)
+        .join("");
+    } else {
+      answer.innerHTML = '<div class="textArea" contenteditable="true" id="text"></div>';
+    }
+    if (q.skip) answer.insertAdjacentHTML("beforeend", '<div class="chatbot_Chip" id="skip"><span>Skip this question</span></div>');
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current < questions.length) return setTimeout(ask, 200);
+    // Like Naukri: a closing message in the chat; the page only shows "Applied" after a reload.
+    msgs.insertAdjacentHTML("beforeend", '<li class="botItem"><div class="botMsg"><span>Thank you for your responses.</span></div></li>');
+    answer.innerHTML = "";
+    window.__applied = true;
+    try { sessionStorage.setItem("applied", "1"); } catch { /* no storage on about:blank */ }
+  }
+
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.id === "apply-button" && state === "oneclick") {
+      try { sessionStorage.setItem("applied", "1"); } catch { /* no storage on about:blank */ }
+      location.href = "/?state=home";
+      return;
+    }
+    if (t.id === "apply-button") {
+      // Like Naukri: a greeting, then a "…" typing bubble, then the first question.
+      drawer.classList.remove("hidden");
+      msgs.insertAdjacentHTML("beforeend", '<li class="botItem"><div class="botMsg"><span>Hi Test Candidate, thank you for showing interest. Kindly answer all the recruiter\'s questions to successfully apply for the job.</span></div></li>');
+      // The "…" bubble is not a bot message, so only the greeting check keeps it from being read as a question.
+      msgs.insertAdjacentHTML("beforeend", '<li class="typing" id="typing">…</li>');
+      answer.innerHTML = '<div class="textArea" contenteditable="true" id="text"></div>';
+      setTimeout(() => { document.getElementById("typing").remove(); ask(); }, 2500);
+    }
+    if (t.id === "company-site-button") window.open("https://job-boards.greenhouse.io/acmecloud/jobs/4000001", "_blank");
+    if (t.id === "close") drawer.classList.add("hidden");
+    if (t.closest && t.closest("#skip")) return setTimeout(nextQuestion, 150);
+    if (t.id === "save") {
+      const q = questions[current];
+      const value = q.kind === "radio"
+        ? (answer.querySelector("input:checked") || {}).value
+        : document.getElementById("text").textContent;
+      if (!value) return;
+      setTimeout(() => {
+        msgs.insertAdjacentHTML("beforeend", `<li class="userItem"><span>${value}</span></li>`);
+        nextQuestion();
+      }, 150);
+    }
+  });
+</script>
+</body>
+</html>

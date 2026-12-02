@@ -1,0 +1,52 @@
+{
+  "name": "greenhouse-auto-apply",
+  "version": "0.3.0",
+  "description": "Agent-driven Greenhouse job applications: any LLM agent (Claude Code, Gemini CLI, Cursor, Antigravity, Codex) finds relevant jobs, answers forms truthfully from your profile, tailors resumes, and submits with verification.",
+  "license": "MIT",
+  "keywords": [
+    "greenhouse",
+    "job-applications",
+    "playwright",
+    "llm-agent",
+    "automation",
+    "resume"
+  ],
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "greenhouse": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "gh": "tsx src/cli.ts",
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "cli": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "seal": "tsx src/integrity.ts seal"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "commander": "^13.1.0",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.0",
+    "pdf-lib": "^1.17.1",
+    "pino": "^9.6.0",
+    "playwright": "^1.51.1",
+    "yaml": "^2.7.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^22.14.0",
+    "pino-pretty": "^13.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

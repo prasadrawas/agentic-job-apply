@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Fictional Naukri-style "Recommended jobs" page for tests (no real companies or people). Like the
+  real page (checked 2026-12-02): tab wrappers with ids, and each tab loads its jobs from
+  POST /jobapi/v2/search/recom-jobs as { jobDetails: [...] }.
+-->
+<html>
+<head><meta charset="utf-8"><title>Recommended Jobs</title></head>
+<body>
+<div class="tabs-container"><div class="tab-list">
+  <div class="tab-wrapper" id="apply"><span class="tab-list-item">Applies (1)</span></div>
+  <div class="tab-wrapper" id="RecoCID_recommended"><span class="tab-list-item">Handpicked for you (2)</span></div>
+  <div class="tab-wrapper" id="profile"><span class="tab-list-item">Profile (1)</span></div>
+  <div class="tab-wrapper" id="preference"><span class="tab-list-item">Preferences (1)</span></div>
+  <div class="tab-wrapper" id="similar_jobs"><span class="tab-list-item">You might like (1)</span></div>
+</div></div>
+<div id="list"></div>
+<script>
+  function load(tab) {
+    fetch("/jobapi/v2/search/recom-jobs?tab=" + tab, { method: "POST" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        document.getElementById("list").innerHTML = d.jobDetails.map(function (j) {
+          return '<article class="jobTuple" data-job-id="' + j.jobId + '"><a class="title" href="' + j.jdURL + '">' + j.title + '</a><a class="comp-name">' + j.companyName + '</a></article>';
+        }).join("");
+      });
+  }
+  load("apply");
+  document.querySelectorAll(".tab-wrapper").forEach(function (t) { t.addEventListener("click", function () { load(t.id); }); });
+</script>
+</body>
+</html>

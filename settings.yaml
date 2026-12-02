@@ -1,0 +1,56 @@
+# Tool settings (no personal data). Everything about YOU lives in personal/ (git-ignored).
+profile_path: personal/profile.yaml          # your facts: contact, history, skills, salary, resume bank
+answer_bank_path: personal/answer-bank.yaml  # reusable written answers
+db_path: personal/data/greenhouse.db         # jobs, answers, application history
+chrome_profile_dir: personal/data/chrome-profile
+artifacts_dir: personal/artifacts            # per-job screenshots, answers, tailored resumes
+dashboard_file: generated/dashboard/index.html   # report, rebuilt after every application (git-ignored)
+review_dir: personal/review
+work_dir: work
+seed_boards_file: boards/seed.txt
+candidates_file: boards/candidates.txt     # company names tried as boards when known ones run out
+ingest_stale_hours: 12
+
+triage:
+  threshold: 70
+  batch_size: 25            # jobs per triage hand-off to the agent
+  max_description_chars: 1200
+
+questions:
+  batch_size: 30            # unique questions per hand-off to the agent
+
+apply:
+  daily_cap: 50
+  workers: 3                # tabs filling forms in parallel; submits stay one at a time
+  min_delay_ms: 15000
+  max_delay_ms: 45000
+  auto_approve_free_text: false   # new free-text answers need one bulk approval per run
+  headless: false
+  browser_channel: chrome         # chrome | chromium
+  email_code_wait_ms: 600000      # wait up to 10 min for an emailed security code
+  confirm_timeout_ms: 20000
+  captcha_wait_ms: 300000         # a CAPTCHA or spam flag after Submit: wait up to 5 min for you to solve it / press Submit in the browser (0 = stop instead)
+
+naukri:                     # job platform, applies from YOUR logged-in Naukri account (NAUKRI_* in personal/.env)
+  enabled: false            # turn on in personal/settings.yaml
+  recommended: true         # also read Naukri's recommended tabs (Handpicked, Profile, Preferences, You might like)
+  keywords: []              # empty = profile target_titles
+  locations: []             # empty = profile city
+  job_age_days: 7
+  max_pages: 2              # search pages per keyword × location
+  page_delay_ms: 5000       # pause between search pages (5–10 s)
+  sync_stale_hours: 12
+  daily_cap: 15             # Naukri applications per day
+  answer_wait_ms: 300000    # a new chatbot question waits up to 5 min for an answer (agent/you), then the chat is closed
+  min_delay_ms: 60000       # gap between Naukri applications (one tab)
+  max_delay_ms: 150000
+
+platforms:                  # platform runs ("apply N jobs" → Greenhouse / Ashby / Naukri / All), each in parallel
+  greenhouse: { daily_cap: 50 }
+  ashby: { daily_cap: 50 }
+  naukri: { daily_cap: 50 }   # naukri.daily_cap above still applies (the lower of the two)
+
+http:
+  min_interval_ms: 250
+  max_retries: 3
+  timeout_ms: 15000

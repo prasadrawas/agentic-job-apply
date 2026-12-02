@@ -1,0 +1,44 @@
+entries:
+  short_intro:
+    patterns:
+      - "tell us about yourself"
+      - "brief introduction"
+      - "short bio"
+      - "introduce yourself"
+    answer: "I am a Full Stack and AI Engineer with 5+ years of experience building production web applications and agentic AI systems using React, Node.js, TypeScript, Python, FastAPI, PostgreSQL, and AWS."
+    reusable: true
+
+  top_projects:
+    patterns:
+      - "project you are proud of"
+      - "notable project"
+      - "describe a technical project"
+      - "most challenging project"
+    answer: "I led the architecture and delivery of a multi-tenant web platform in React, Node.js, and PostgreSQL, and more recently built an agentic RAG pipeline using Python, FastAPI, and LangChain with automated evaluation and tool-use."
+    reusable: true
+
+  rag_agentic_experience:
+    patterns:
+      - "rag"
+      - "agentic"
+      - "llm"
+      - "langchain"
+      - "generative ai"
+    answer: "I have 1+ year of production experience building RAG pipelines, tool-calling agents, and MCP integrations in Python and FastAPI, focusing on deterministic guardrails, evaluation, and low-latency retrieval."
+    reusable: true
+
+  notice_period_phrasing:
+    patterns:
+      - "when can you start"
+      - "earliest start date"
+      - "availability to start"
+    answer: "My current notice period is 30 days from offer acceptance."
+    reusable: true
+
+  why_work_here_template:
+    patterns:
+      - "why do you want to work"
+      - "why are you interested in"
+      - "what excites you about"
+    answer: "I am excited by {{company}}'s engineering focus and the opportunity to apply my 5+ years of full-stack (React, Node.js, PostgreSQL, AWS) and AI engineering (Python, FastAPI, RAG/agentic systems) experience to high-impact product problems."
+    reusable: true

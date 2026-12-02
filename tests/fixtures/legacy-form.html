@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Apply - Legacy Greenhouse Form</title>
+  </head>
+  <body>
+    <form id="application_form">
+      <label for="job_application_first_name">First Name</label>
+      <input id="job_application_first_name" name="job_application[first_name]" type="text" required />
+
+      <label for="job_application_last_name">Last Name</label>
+      <input id="job_application_last_name" name="job_application[last_name]" type="text" required />
+
+      <label for="job_application_email">Email</label>
+      <input id="job_application_email" name="job_application[email]" type="email" required />
+
+      <label for="resume">Resume/CV</label>
+      <input id="resume" name="job_application[resume]" type="file" />
+
+      <label for="job_application_question_103">Will you now or in the future require visa sponsorship?</label>
+      <select id="job_application_question_103" name="job_application[question_103]" required>
+        <option value="">Please select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="job_application_question_104">Why do you want to work at Acme?</label>
+      <textarea id="job_application_question_104" name="job_application[question_104]" required></textarea>
+
+      <input id="submit_app" type="submit" value="Submit Application" />
+    </form>
+    <div id="confirmation" style="display:none">
+      Thank you for applying. Your application has been submitted.
+    </div>
+    <script>
+      document.getElementById("application_form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("application_form").style.display = "none";
+        document.getElementById("confirmation").style.display = "block";
+      });
+    </script>
+  </body>
+</html>

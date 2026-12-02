@@ -1,0 +1,123 @@
+version: 3
+
+personal:
+  first_name: "Aarav"
+  last_name: "Sharma"
+  email: "aarav.sharma@example.com"
+  phone:
+    country_code: "+91"
+    number: "9876543210"
+  location:
+    city: "Bengaluru"
+    country: "India"
+    state: "Karnataka"
+    postal_code: "560001"
+    address_line1: ""        # optional; leave empty to skip jobs that require it
+  linkedin: "https://www.linkedin.com/in/aarav-sharma"
+  github: "https://github.com/aarav-sharma"
+  portfolio: "https://aaravsharma.dev"
+
+experience:
+  total_years: 5.3
+  current_company: "Acme Tech"
+  current_title: "Senior Full Stack Engineer"
+  notice_period_days: 30
+  skills:
+    react: 4
+    typescript: 4
+    node: 4
+    nodejs: 4
+    javascript: 5
+    python: 3
+    fastapi: 2
+    postgresql: 4
+    aws: 3
+    langchain: 1
+    rag: 1
+    agentic_ai: 1
+    mcp: 1
+  history:
+    - employer: "Acme Tech"
+      title: "Senior Full Stack Engineer"
+      start: "2022-06"
+      end: null
+      highlights:
+        - "Led React + Node.js + PostgreSQL platform serving 2M+ monthly users"
+        - "Built RAG and agentic AI workflows using Python, FastAPI, LangChain, and MCP"
+    - employer: "Beta Labs"
+      title: "Software Engineer"
+      start: "2020-08"
+      end: "2022-05"
+      highlights:
+        - "Designed REST/GraphQL APIs in Node.js and Python on AWS ECS/RDS"
+  education:
+    - school: "National Institute of Technology"
+      degree: "Bachelor of Technology"
+      discipline: "Computer Science and Engineering"
+      start: "2016-07"
+      end: "2020-05"
+
+work_authorization:
+  IN:
+    authorized: true
+    needs_sponsorship: false
+  DE:
+    authorized: false
+    needs_sponsorship: true
+  IE:
+    authorized: false
+    needs_sponsorship: true
+  NL:
+    authorized: false
+    needs_sponsorship: true
+  US:
+    authorized: false
+    needs_sponsorship: true
+  willing_to_relocate: true
+
+compensation:
+  INR:
+    expected: 3500000
+    period: year
+  EUR:
+    expected: 75000
+    period: year
+  USD:
+    expected: 110000
+    period: year
+
+preferences:
+  target_titles:
+    - "Full Stack"
+    - "Full-Stack"
+    - "Fullstack"
+    - "Software Engineer"
+    - "Backend"
+    - "AI Engineer"
+    - "Agentic AI"
+  excluded_title_terms:
+    - "Intern"
+    - "Principal"
+    - "Director"
+    - "Manager"
+    - "Staff"
+    - "QA"
+    - "Sales"
+  locations:
+    - type: remote
+      countries: ["IN", "any-global"]
+    - type: onsite_or_hybrid
+      cities: ["Bengaluru", "Bangalore", "Pune", "Hyderabad"]
+    - type: relocation
+      countries: ["DE", "IE", "NL"]
+  max_apps_per_company_per_30d: 3
+
+demographics:
+  default: "I don't wish to answer"
+
+documents:
+  resumes:
+    fullstack: "documents/resume-fullstack.pdf"
+    ai: "documents/resume-ai.pdf"
+    backend: "documents/resume-backend.pdf"
+  cover_letter_template: "documents/cover-letter.md"

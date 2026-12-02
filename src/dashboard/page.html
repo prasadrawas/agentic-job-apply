@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Applications</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #16181d; --muted: #646b78; --line: #e3e6eb;
+    --accent: #2f6fed; --ok: #1f8a4c; --ok-bg: #e5f5ec; --warn: #b26b00; --warn-bg: #fdf1dc;
+    --bad: #c23a3a; --bad-bg: #fbe7e7; --info: #2f6fed; --info-bg: #e7efff; --mute-bg: #eef0f3;
+    --bar: #2f6fed; --shadow: 0 1px 2px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --panel: #171a21; --ink: #e8eaf0; --muted: #9aa3b2; --line: #272c36;
+      --accent: #6d9bff; --ok: #4cc883; --ok-bg: #133022; --warn: #f0b04a; --warn-bg: #33270f;
+      --bad: #ff7b7b; --bad-bg: #3a1717; --info: #6d9bff; --info-bg: #17233d; --mute-bg: #222733;
+      --bar: #6d9bff; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--muted); }
+  .spacer { flex: 1; }
+  .live { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+          background: var(--info-bg); color: var(--info); font-weight: 600; font-size: 12px; }
+  .live[hidden] { display: none; }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  button, select, input { font: inherit; color: inherit; }
+  .btn { border: 1px solid var(--line); background: var(--panel); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .tile .n { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .tile .l { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  .chart { padding: 14px 16px 10px; margin-bottom: 16px; }
+  .chart h2 { font-size: 13px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 110px; }
+  .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .bar i { display: block; width: 100%; max-width: 34px; background: var(--bar); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .bar.zero i { opacity: .25; }
+  .bar b { font-size: 11px; font-weight: 600; margin-bottom: 3px; }
+  .bar span { font-size: 10px; color: var(--muted); margin-top: 4px; white-space: nowrap; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid var(--line); }
+  .controls input[type=search] { flex: 1 1 220px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line);
+         border-radius: 8px; background: var(--bg); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: transparent; padding: 5px 10px; border-radius: 999px; cursor: pointer; font-size: 13px; }
+  .chip.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .chip .c { opacity: .65; margin-left: 4px; }
+  select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  tr.row { cursor: pointer; }
+  tr.row:hover td { background: var(--bg); }
+  tr.row.open td { background: var(--bg); }
+  .co { font-weight: 600; }
+  .muted { color: var(--muted); }
+  .nowrap { white-space: nowrap; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .s-ok { background: var(--ok-bg); color: var(--ok); }
+  .s-info { background: var(--info-bg); color: var(--info); }
+  .s-warn { background: var(--warn-bg); color: var(--warn); }
+  .s-bad { background: var(--bad-bg); color: var(--bad); }
+  .s-mute { background: var(--mute-bg); color: var(--muted); }
+  .r-interview, .r-offer { background: var(--ok-bg); color: var(--ok); }
+  .r-assessment { background: var(--info-bg); color: var(--info); }
+  .r-rejected { background: var(--bad-bg); color: var(--bad); }
+  .r-received, .r-none { background: var(--mute-bg); color: var(--muted); }
+  .r-unclear { background: var(--warn-bg); color: var(--warn); }
+  .score { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .detail td { background: var(--bg); padding: 0 12px 16px; }
+  .dgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-top: 4px; }
+  @media (max-width: 760px) { .dgrid { grid-template-columns: 1fr; } .hide-sm { display: none; }
+    .bar:not(:nth-child(4n+2)) span { visibility: hidden; } .bars { gap: 3px; } }
+  .dbox { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .dbox h3 { margin: 0 0 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+  .links a:hover { border-color: var(--accent); }
+  .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; font-size: 13px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .answers { max-height: 320px; overflow: auto; font-size: 13px; }
+  .answers div { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .answers div:last-child { border-bottom: 0; }
+  .answers q { display: block; quotes: none; color: var(--muted); }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Job Applications</h1>
+      <div class="sub" id="who">Loading…</div>
+    </div>
+    <span class="live" id="live" hidden></span>
+    <div class="spacer"></div>
+    <span class="sub" id="updated"></span>
+    <button class="btn" id="sync" title="Check Gmail for new replies now">Check replies</button>
+    <button class="btn" id="refresh" title="Refresh now">Refresh</button>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="card chart">
+    <h2>Submitted per day · last 14 days</h2>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="card">
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search company, role, location…" aria-label="Search">
+      <div class="chips" id="chips"></div>
+      <select id="sort" aria-label="Sort">
+        <option value="date">Newest first</option>
+        <option value="score">Highest fit score</option>
+        <option value="company">Company A–Z</option>
+      </select>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>Date</th><th>Company</th><th>Role</th><th class="hide-sm">Location</th>
+          <th>Fit</th><th class="hide-sm">Resume</th><th>Status</th><th>Reply</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let data = { applications: [] };
+let filter = "submitted";
+const open = new Set();
+
+const GROUPS = {
+  submitted: (s) => s === "submitted",
+  pending: (s) => ["ready", "in_progress", "submitting", "awaiting_email_code", "awaiting_captcha"].includes(s),
+  attention: (s) => ["failed", "unconfirmed", "needs_email_code", "blocked_captcha"].includes(s),
+  skipped: (s) => s.startsWith("skipped:"),
+  all: () => true,
+};
+const LABELS = { submitted: "Submitted", pending: "Ready / in progress", attention: "Needs attention", skipped: "Skipped", all: "All" };
+// Reply filters work on the employer's answer, not the application status.
+const REPLY_GROUPS = {
+  progress: (a) => ["interview", "assessment", "offer"].includes(a.reply),
+  rejected: (a) => a.reply === "rejected",
+};
+const REPLY_LABELS = { progress: "Interview / test", rejected: "Rejected" };
+const REPLY_TEXT = { received: "acknowledged", rejected: "rejected", assessment: "assessment", interview: "interview", offer: "offer", unclear: "unclear" };
+function replyPill(a) {
+  if (a.reply) return `<span class="pill r-${esc(a.reply)}">${esc(REPLY_TEXT[a.reply] || a.reply)}</span>`;
+  if (a.status === "submitted" && a.submitted_at && Date.now() - new Date(a.submitted_at) > 14 * 864e5)
+    return '<span class="pill r-none">no reply 14d+</span>';
+  return '<span class="muted">—</span>';
+}
+
+function statusPill(s) {
+  const cls = s === "submitted" ? "s-ok" : GROUPS.attention(s) ? "s-bad" : GROUPS.pending(s) ? "s-info" : "s-mute";
+  const text = s.startsWith("skipped:") ? "skipped · " + s.slice(8).replace(/_/g, " ") : s.replace(/_/g, " ");
+  return `<span class="pill ${cls}">${esc(text)}</span>`;
+}
+function fmtDate(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso.includes("T") ? iso : iso.replace(" ", "T") + "Z");
+  return d.toLocaleDateString(undefined, { day: "numeric", month: "short" }) + " " +
+         d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+}
+const dayKey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+function renderTiles() {
+  const apps = data.applications;
+  const sub = apps.filter((a) => a.status === "submitted");
+  const now = new Date();
+  const today = dayKey(now);
+  const weekAgo = new Date(now.getTime() - 7 * 864e5);
+  const tiles = [
+    ["Submitted", sub.length],
+    ["Today", sub.filter((a) => a.submitted_at && dayKey(new Date(a.submitted_at)) === today).length],
+    ["Last 7 days", sub.filter((a) => a.submitted_at && new Date(a.submitted_at) >= weekAgo).length],
+    ["Companies", new Set(sub.map((a) => a.company)).size],
+    ["Tailored resumes", sub.filter((a) => a.resume === "tailored").length],
+    ["Replied", sub.filter((a) => a.reply && a.reply !== "received").length],
+    ["Interviews / tests", sub.filter((a) => ["interview", "assessment", "offer"].includes(a.reply)).length],
+    ["Needs attention", apps.filter((a) => GROUPS.attention(a.status)).length],
+  ];
+  $("#tiles").innerHTML = tiles.map(([l, n]) => `<div class="tile"><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`).join("");
+}
+
+function renderBars() {
+  const counts = {};
+  for (const a of data.applications) if (a.status === "submitted" && a.submitted_at) {
+    const k = dayKey(new Date(a.submitted_at)); counts[k] = (counts[k] || 0) + 1;
+  }
+  const days = [];
+  for (let i = 13; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5));
+  const max = Math.max(1, ...days.map((d) => counts[dayKey(d)] || 0));
+  $("#bars").innerHTML = days.map((d) => {
+    const n = counts[dayKey(d)] || 0;
+    const h = Math.round((n / max) * 80);
+    const label = d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+    return `<div class="bar${n ? "" : " zero"}" title="${esc(label)}: ${n}"><b>${n || ""}</b><i style="height:${h}px"></i><span>${esc(label)}</span></div>`;
+  }).join("");
+}
+
+function renderChips() {
+  const status = Object.keys(GROUPS).map((g) => {
+    const c = data.applications.filter((a) => GROUPS[g](a.status)).length;
+    return `<button class="chip ${g === filter ? "on" : ""}" data-g="${g}">${esc(LABELS[g])}<span class="c">${c}</span></button>`;
+  });
+  const replies = Object.keys(REPLY_GROUPS).map((g) => {
+    const c = data.applications.filter(REPLY_GROUPS[g]).length;
+    return `<button class="chip ${g === filter ? "on" : ""}" data-g="${g}">${esc(REPLY_LABELS[g])}<span class="c">${c}</span></button>`;
+  });
+  $("#chips").innerHTML = status.concat(replies).join("");
+}
+
+function rowsToShow() {
+  const q = $("#q").value.trim().toLowerCase();
+  let list = data.applications.filter((a) => (GROUPS[filter] ? GROUPS[filter](a.status) : REPLY_GROUPS[filter](a)));
+  if (q) list = list.filter((a) => (a.company + " " + a.title + " " + a.location + " " + a.status).toLowerCase().includes(q));
+  const sort = $("#sort").value;
+  if (sort === "score") list = [...list].sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  if (sort === "company") list = [...list].sort((a, b) => a.company.localeCompare(b.company));
+  return list;
+}
+
+function detail(a) {
+  const f = a.files;
+  const links = [
+    [a.apply_url, "Job posting"],
+    [f.form, "Filled form"],
+    [f.after_submit, "After submit"],
+    [f.incomplete, "Incomplete form"],
+    [f.resume, "Tailored resume (PDF)"],
+    [f.cover_letter, "Cover letter"],
+    [f.answers, "Answers (JSON)"],
+  ].filter(([u]) => u).map(([u, t]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
+  return `<tr class="detail"><td colspan="8"><div class="dgrid">
+    <div class="dbox">
+      <h3>Details</h3>
+      <dl class="kv">
+        <dt>Fit</dt><dd>${a.score ?? "—"}${a.reason ? " · " + esc(a.reason) : ""}</dd>
+        <dt>Submitted</dt><dd>${esc(fmtDate(a.submitted_at))}</dd>
+        <dt>Resume</dt><dd>${esc(a.resume)}</dd>
+        ${a.resume_summary ? `<dt>Summary</dt><dd>${esc(a.resume_summary)}</dd>` : ""}
+        ${a.error ? `<dt>Note</dt><dd class="err">${esc(a.error)}</dd>` : ""}
+        <dt>Job key</dt><dd class="muted">${esc(a.key)}</dd>
+      </dl>
+      <h3 style="margin-top:12px">Files</h3>
+      <div class="links">${links || '<span class="muted">No files yet</span>'}</div>
+    </div>
+    ${a.replies && a.replies.length ? `<div class="dbox"><h3>Replies</h3><div class="answers">${a.replies.map((r) =>
+      `<div><q>${esc(fmtDate(r.received_at))} · ${esc(REPLY_TEXT[r.status] || r.status)} · ${esc(r.from)}</q><b>${esc(r.subject)}</b><br>${esc(r.snippet)}</div>`).join("")}</div></div>` : ""}
+    <div class="dbox"><h3>Answers sent</h3><div class="answers" data-answers="${esc(f.answers || "")}">${f.answers ? "Loading…" : '<span class="muted">Not filled yet</span>'}</div></div>
+  </div></td></tr>`;
+}
+
+async function loadAnswers(el) {
+  const app = data.applications.find((a) => a.files.answers === el.dataset.answers);
+  if (app && app.answers) {
+    el.innerHTML = app.answers.length
+      ? app.answers.map((x) => `<div><q>${esc(x.label)}</q>${esc(x.value)}</div>`).join("")
+      : '<span class="muted">No answers recorded</span>';
+    return;
+  }
+  try {
+    const r = await fetch(el.dataset.answers);
+    const j = await r.json();
+    const items = (j.resolved || []).filter((x) => x.type !== "input_file");
+    el.innerHTML = items.length
+      ? items.map((x) => `<div><q>${esc(x.label)}</q>${esc(x.value)}</div>`).join("")
+      : '<span class="muted">No answers recorded</span>';
+  } catch { el.innerHTML = '<span class="err">Could not load answers</span>'; }
+}
+
+function renderRows() {
+  const list = rowsToShow();
+  if (list.length === 0) {
+    $("#rows").innerHTML = `<tr><td colspan="8" class="empty">No applications here yet.</td></tr>`;
+    return;
+  }
+  $("#rows").innerHTML = list.map((a) => `
+    <tr class="row ${open.has(a.key) ? "open" : ""}" data-k="${esc(a.key)}">
+      <td class="nowrap muted">${esc(fmtDate(a.submitted_at || a.updated_at))}</td>
+      <td class="co">${esc(a.company)}</td>
+      <td>${esc(a.title)}</td>
+      <td class="hide-sm muted">${esc(a.location)}</td>
+      <td class="score">${a.score ?? "—"}</td>
+      <td class="hide-sm">${a.resume === "tailored" ? '<span class="pill s-info">tailored</span>' : '<span class="muted">base</span>'}</td>
+      <td>${statusPill(a.status)}</td>
+      <td>${replyPill(a)}</td>
+    </tr>${open.has(a.key) ? detail(a) : ""}`).join("");
+  document.querySelectorAll("[data-answers]").forEach((el) => el.dataset.answers && loadAnswers(el));
+}
+
+function render() {
+  $("#who").textContent = `${data.candidate || ""} · ${data.applications.length} tracked`;
+  const live = $("#live");
+  if (data.run) {
+    live.hidden = false;
+    const c = data.run.current;
+    live.textContent = data.run.state === "awaiting_email_code" ? "Waiting for security code" :
+      data.run.state === "awaiting_captcha" ? "Waiting for you in the browser (solve the CAPTCHA or press Submit)" :
+      data.run.state === "pausing" ? "Pausing between submissions" : `Applying${c ? ": " + c.company : ""}`;
+  } else live.hidden = true;
+  $("#updated").textContent = "Updated " + new Date(data.generated_at).toLocaleTimeString() +
+    (data.replies_synced_at ? " · replies checked " + new Date(data.replies_synced_at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "");
+  renderTiles(); renderBars(); renderChips(); renderRows();
+}
+
+let timer;
+async function load() {
+  clearTimeout(timer);
+  if (window.__DASHBOARD__) {
+    // Static snapshot (dashboard.html): data is embedded, no server needed.
+    data = window.__DASHBOARD__;
+    render();
+    $("#updated").textContent = "Snapshot from " + new Date(data.generated_at).toLocaleString();
+    $("#refresh").hidden = true;
+    $("#sync").hidden = true;
+    return;
+  }
+  if (location.protocol === "file:") {
+    $("#who").textContent = "This is the page template, not the dashboard.";
+    $("#updated").innerHTML = '<span class="err">Open generated/dashboard/index.html, or run: npm run -s gh -- dashboard</span>';
+    return;
+  }
+  try {
+    const r = await fetch("/api/data", { cache: "no-store" });
+    data = await r.json();
+    render();
+  } catch (e) {
+    $("#updated").innerHTML = '<span class="err">Dashboard server not reachable</span>';
+  }
+  // Faster refresh while an apply run is going.
+  timer = setTimeout(load, data.run ? 5000 : 30000);
+}
+
+$("#chips").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  filter = b.dataset.g; renderChips(); renderRows();
+});
+$("#rows").addEventListener("click", (e) => {
+  if (e.target.closest("a")) return;
+  const tr = e.target.closest("tr.row"); if (!tr) return;
+  const k = tr.dataset.k; open.has(k) ? open.delete(k) : open.add(k); renderRows();
+});
+$("#q").addEventListener("input", renderRows);
+$("#sort").addEventListener("change", renderRows);
+$("#refresh").addEventListener("click", load);
+$("#sync").addEventListener("click", async () => {
+  const b = $("#sync"); b.disabled = true; b.textContent = "Checking Gmail…";
+  try { await fetch("/api/sync-replies", { method: "POST" }); } catch {}
+  b.disabled = false; b.textContent = "Check replies"; load();
+});
+load();
+</script>
+</body>
+</html>

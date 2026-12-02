@@ -1,0 +1,37 @@
+# --- Personal data: NEVER commit ------------------------------------------------
+# Your profile, resume, answers, secrets, application history, browser profile and
+# per-job artifacts all live here. Create it with `npm run -s gh -- init`.
+personal/
+
+# Generated output (contains your answers; rebuilt automatically)
+generated/
+
+# Agent hand-off files and run logs (contain profile excerpts)
+work/
+
+# Secrets anywhere, just in case
+.env
+.env.*
+!examples/env.example
+*.db
+*.db-wal
+*.db-shm
+
+# Legacy locations from before personal/ existed
+/profile.yaml
+/answer-bank.yaml
+/answers-library.yaml
+/documents/
+/data/
+/artifacts/
+/review/
+/dashboard.html
+
+# --- Build / tooling ------------------------------------------------------------
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vscode/
+.idea/

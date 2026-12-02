@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Software Engineer - Acme Cloud</title>
+    <style>
+      .hidden-error { display: none; }
+      .options { border: 1px solid #ccc; margin: 0; padding: 0; list-style: none; }
+      .options[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <!-- Hidden error template (Lesson L5) -->
+      <div class="ashby-application-form-error hidden-error">File too large</div>
+      <div id="visible-error" class="ashby-application-form-error" style="display: none;"></div>
+
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title _required" for="_systemfield_name">Name</label>
+        <input id="_systemfield_name" name="_systemfield_name" type="text" required />
+      </div>
+
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title _required" for="_systemfield_email">Email</label>
+        <input id="_systemfield_email" name="_systemfield_email" type="email" required />
+      </div>
+
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title" for="_systemfield_resume">Resume</label>
+        <input id="_systemfield_resume" type="file" />
+        <span id="resume-status"></span>
+      </div>
+
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title _required" for="_systemfield_location">Location</label>
+        <input
+          role="combobox"
+          class="ashby-application-form-input-autocomplete"
+          placeholder="Start typing..."
+          aria-autocomplete="list"
+        />
+        <ul role="listbox" class="options" hidden>
+          <li role="option" data-val="Bengaluru, Karnataka, India">Bengaluru, Karnataka, India</li>
+          <li role="option" data-val="Hyderabad, Telangana, India">Hyderabad, Telangana, India</li>
+        </ul>
+      </div>
+
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title _required" for="q-sponsorship">Will you require sponsorship?</label>
+        <div class="ashby-application-form-input-yesno">
+          <button type="button" data-yn="Yes">Yes</button>
+          <button type="button" data-yn="No">No</button>
+          <input type="checkbox" name="q-sponsorship" />
+        </div>
+      </div>
+
+      <fieldset class="ashby-application-form-input-radio-group">
+        <label class="ashby-application-form-question-title" for="q-gender">Gender</label>
+        <div>
+          <input type="radio" id="q-gender-0" name="survey1_q-gender" value="opt_man" />
+          <label for="q-gender-0">Man</label>
+        </div>
+        <div>
+          <input type="radio" id="q-gender-1" name="survey1_q-gender" value="opt_woman" />
+          <label for="q-gender-1">Woman</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="ashby-application-form-input-checkbox-group">
+        <label class="ashby-application-form-question-title" for="q-stack">Languages</label>
+        <div>
+          <input type="checkbox" id="q-stack-0" name="q-stack" value="ts" />
+          <label for="q-stack-0">TypeScript</label>
+        </div>
+        <div>
+          <input type="checkbox" id="q-stack-1" name="q-stack" value="py" />
+          <label for="q-stack-1">Python</label>
+        </div>
+      </fieldset>
+
+      <div class="ashby-application-form-field-entry">
+        <label class="ashby-application-form-question-title _required" for="q-why">Why Acme Cloud?</label>
+        <textarea id="q-why" name="q-why" required></textarea>
+      </div>
+
+      <div class="ashby-application-form-field-entry" id="extra-required" hidden>
+        <label class="ashby-application-form-question-title _required" for="q-conditional">Notice period *</label>
+        <input id="q-conditional" name="q-conditional" type="text" required />
+      </div>
+
+      <button type="submit" class="ashby-application-form-submit-button">Submit Application</button>
+    </main>
+
+    <div id="confirmation" style="display: none;">
+      <p>Your application was successfully submitted. We'll contact you if there are next steps.</p>
+    </div>
+
+    <script>
+      // Like real Ashby: the picked file uploads in the background; its row shows a spinner
+      // (svg.loadingSvg) until done, then a delete button. ?uploadms=N sets the upload time.
+      const uploadMs = Number(new URLSearchParams(location.search).get("uploadms") ?? 300);
+      const resume = document.getElementById("_systemfield_resume");
+      resume.addEventListener("change", () => {
+        if (resume.files && resume.files[0]) {
+          const status = document.getElementById("resume-status");
+          status.innerHTML =
+            '<div class="ashby-application-form-input-file-item"><p><svg class="loadingSvg"></svg><span></span></p></div>';
+          status.querySelector("span").textContent = resume.files[0].name;
+          setTimeout(() => {
+            status.querySelector(".loadingSvg").remove();
+            const del = document.createElement("button");
+            del.className = "ashby-application-form-input-file-item-delete";
+            del.title = "Delete file";
+            status.querySelector(".ashby-application-form-input-file-item").appendChild(del);
+          }, uploadMs);
+        }
+      });
+
+      const combo = document.querySelector(".ashby-application-form-input-autocomplete");
+      const listbox = document.querySelector('[role="listbox"]');
+      combo.addEventListener("input", () => {
+        if (combo.value.trim().length >= 2) {
+          listbox.hidden = false;
+        } else {
+          listbox.hidden = true;
+        }
+      });
+      listbox.querySelectorAll('[role="option"]').forEach((opt) => {
+        opt.addEventListener("click", () => {
+          combo.value = opt.getAttribute("data-val");
+          listbox.hidden = true;
+        });
+      });
+
+      document.querySelectorAll(".ashby-application-form-input-yesno button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const wrap = btn.closest(".ashby-application-form-input-yesno");
+          wrap.querySelectorAll("button").forEach((b) => {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          const cb = wrap.querySelector('input[type="checkbox"]');
+          if (cb) cb.checked = btn.getAttribute("data-yn") === "Yes";
+        });
+      });
+
+      if (new URLSearchParams(location.search).get("conditional") === "1") {
+        document.getElementById("extra-required").hidden = false;
+      }
+
+      document.querySelector(".ashby-application-form-submit-button").addEventListener("click", () => {
+        const name = document.getElementById("_systemfield_name").value.trim();
+        const email = document.getElementById("_systemfield_email").value.trim();
+        const why = document.getElementById("q-why").value.trim();
+        if (!name || !email || !why) {
+          const err = document.getElementById("visible-error");
+          err.style.display = "block";
+          err.textContent = "Please fill in all required fields.";
+          return;
+        }
+        // ?spamflag=1: like Ashby's bot check, the first submit is rejected as possible spam;
+        // pressing Submit again (by the user) goes through.
+        if (new URLSearchParams(location.search).get("spamflag") === "1" && !window.__flagged) {
+          window.__flagged = true;
+          const err = document.getElementById("visible-error");
+          err.style.display = "block";
+          err.textContent =
+            "We couldn't submit your application. Your application submission was flagged as possible spam. If you believe this was a mistake, please submit your application again.";
+          return;
+        }
+        if (document.querySelector(".loadingSvg")) {
+          const err = document.getElementById("visible-error");
+          err.style.display = "block";
+          err.textContent = "Please wait for your files to finish uploading.";
+          return;
+        }
+        document.getElementById("app").style.display = "none";
+        document.getElementById("confirmation").style.display = "block";
+      });
+    </script>
+  </body>
+</html>

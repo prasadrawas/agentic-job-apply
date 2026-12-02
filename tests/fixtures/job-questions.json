@@ -1,0 +1,90 @@
+{
+  "id": 400123,
+  "title": "Senior Full Stack Engineer",
+  "updated_at": "2026-11-28T00:00:00Z",
+  "location": { "name": "Remote - India" },
+  "content": "<p>We are looking for a Senior Full Stack Engineer with React, Node.js, and PostgreSQL.</p>",
+  "offices": [{ "id": 1, "name": "Bengaluru", "location": "Bengaluru, India" }],
+  "questions": [
+    {
+      "label": "First Name",
+      "required": true,
+      "fields": [{ "name": "first_name", "type": "input_text", "values": [] }]
+    },
+    {
+      "label": "Last Name",
+      "required": true,
+      "fields": [{ "name": "last_name", "type": "input_text", "values": [] }]
+    },
+    {
+      "label": "Email",
+      "required": true,
+      "fields": [{ "name": "email", "type": "input_text", "values": [] }]
+    },
+    {
+      "label": "Resume/CV",
+      "required": true,
+      "fields": [{ "name": "resume", "type": "input_file", "values": [] }]
+    },
+    {
+      "label": "LinkedIn Profile",
+      "required": false,
+      "fields": [{ "name": "question_101", "type": "input_text", "values": [] }]
+    },
+    {
+      "label": "How many years of experience do you have with React?",
+      "required": true,
+      "fields": [
+        {
+          "name": "question_102",
+          "type": "multi_value_single_select",
+          "values": [
+            { "value": "1", "label": "0-2 years" },
+            { "value": "2", "label": "3-5 years" },
+            { "value": "3", "label": "6+ years" }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Will you now or in the future require visa sponsorship?",
+      "required": true,
+      "fields": [
+        {
+          "name": "question_103",
+          "type": "multi_value_single_select",
+          "values": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Why do you want to work at Acme?",
+      "required": true,
+      "fields": [{ "name": "question_104", "type": "textarea", "values": [] }]
+    }
+  ],
+  "location_questions": [],
+  "compliance": [],
+  "demographic_questions": {
+    "questions": [
+      {
+        "label": "Gender",
+        "required": false,
+        "fields": [
+          {
+            "name": "gender",
+            "type": "multi_value_single_select",
+            "values": [
+              { "value": "1", "label": "Male" },
+              { "value": "2", "label": "Female" },
+              { "value": "3", "label": "I don't wish to answer" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

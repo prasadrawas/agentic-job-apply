@@ -1,0 +1,211 @@
+# =============================================================================
+# EXAMPLE PROFILE — copy to personal/profile.yaml (`npm run -s gh -- init`) and
+# replace EVERY value with your real details. Everything here is fictional.
+#
+# This file is the single source of truth for every application:
+#   - standard form fields (name, email, phone, location, links)
+#   - rule-based answers (sponsorship, notice period, salary, years of X, ...)
+#   - the facts an AI agent may use when writing free-text answers
+#   - the master resume used to build per-job tailored resumes
+#
+# Truth rule: agents may only use facts written here. Never put anything in
+# this file that you would not say in an interview.
+# Bump `version` whenever you change facts: answers generated from old facts
+# are then regenerated instead of reused.
+# =============================================================================
+version: 1
+
+personal:
+  first_name: "Alex"
+  last_name: "Morgan"
+  email: "alex.morgan@example.com"          # use an inbox you check: Greenhouse sends security codes here
+  phone:
+    country_code: "+91"
+    number: "9000000000"
+  location:
+    city: "Bengaluru"
+    country: "India"
+    state: "Karnataka"
+    postal_code: "560001"                   # some forms require it; leave "" to skip those jobs
+    address_line1: ""                       # optional; jobs that require a street address are skipped while empty
+  linkedin: "https://www.linkedin.com/in/example"
+  github: "https://github.com/example"
+  portfolio: ""
+
+experience:
+  total_years: 5                            # used for "years of experience" questions
+  current_company: "Example Tech Pvt. Ltd."
+  current_title: "Senior Software Engineer"
+  notice_period_days: 30
+  # Years of hands-on experience per skill. Answers "How many years of X?" and
+  # "Do you have experience with X?" (0 or missing → "No").
+  skills:
+    python: 4
+    fastapi: 3
+    typescript: 4
+    javascript: 5
+    react: 4
+    next.js: 2
+    postgresql: 4
+    redis: 3
+    docker: 3
+    aws: 3
+    terraform: 2
+    llm: 2
+    rag: 1.5
+  history:                                  # most recent first
+    - employer: "Example Tech Pvt. Ltd."
+      title: "Senior Software Engineer"
+      start: "2022-06"                      # YYYY-MM
+      end: null                             # null = current role
+      highlights:
+        - "Built a FastAPI + React platform used by 200+ internal users"
+        - "Introduced Redis caching that cut p95 API latency by 40%"
+    - employer: "Sample Software Co."
+      title: "Software Engineer"
+      start: "2020-01"
+      end: "2022-05"
+      highlights:
+        - "Shipped customer-facing web apps in React and Node.js"
+  education:
+    - school: "Example Institute of Technology"
+      degree: "Bachelor of Technology (B.Tech.)"
+      discipline: "Computer Science"
+      start: "2016-08"
+      end: "2020-05"
+      location: "Bengaluru, India"
+
+# Per country: can you work there, and would you need visa sponsorship?
+# Country codes are ISO-like (IN, US, UK, DE, IE, NL, ...). Questions about a
+# country not listed here are left for you to answer.
+work_authorization:
+  IN:
+    authorized: true
+    needs_sponsorship: false
+  US:
+    authorized: false
+    needs_sponsorship: true
+  willing_to_relocate: true
+
+compensation:
+  current_INR: 1500000                      # current total CTC per year → "15 LPA"
+  INR:
+    expected: 2200000                       # → "22-26 LPA" with max below
+    max: 2600000
+    period: year
+  # USD:                                    # add a currency to answer salary questions asked in it;
+  #   expected: 0                           # without one, such questions are left for you (never converted)
+  #   period: year
+
+preferences:
+  # A job's title must contain one of these to be considered...
+  target_titles: ["Software Engineer", "Full Stack", "Backend", "Frontend", "AI Engineer"]
+  # ...and none of these.
+  excluded_title_terms: ["Intern", "Principal", "Staff", "Director", "Manager", "Sales"]
+  # Companies never applied to (matched on company name and board token).
+  excluded_companies: []
+  locations:
+    - type: remote
+      countries: ["IN", "any-global"]       # "any-global" = remote roles open worldwide
+    - type: onsite_or_hybrid
+      cities: ["Bengaluru", "Hyderabad"]
+    # - type: relocation
+    #   countries: ["DE"]
+  max_apps_per_company_per_30d: 3           # never more than this per company per 30 days
+
+demographics:
+  # Voluntary EEO / diversity questions. The default declines to answer.
+  default: "I don't wish to answer"
+  # gender: ""
+  # race_ethnicity: ""
+  # veteran_status: ""
+  # disability_status: ""
+
+# Facts you confirmed that are not on your resume (conflict-of-interest, relatives, ...).
+declarations:
+  relatives_at_employer: "No"
+
+documents:
+  resumes:
+    default: "personal/documents/resume.pdf"   # the base resume uploaded when no tailored one is used
+  cover_letter_template: "personal/documents/cover-letter.md"
+
+# -----------------------------------------------------------------------------
+# Master resume (optional). Enables per-job tailored resumes: for strong matches
+# the agent picks a summary, skill order, bullet ids and projects from HERE ONLY,
+# and the code renders templates/resume-template.tex (LaTeX, via Tectonic).
+# Remove this section to always use the base PDF.
+# -----------------------------------------------------------------------------
+resume:
+  template: "templates/resume-template.tex"
+  tailor_min_score: 75          # only jobs with a fit score >= this are considered for tailoring
+  max_pages: 2
+  output_name: "Alex_Morgan_Resume.pdf"   # file name employers see
+  header_location: "Bengaluru, IN (Open to Remote)"
+
+  summaries:
+    default: "Senior Software Engineer with 5 years of experience building Python and TypeScript products, from FastAPI services to React front ends. Built a platform used by 200+ internal users and cut p95 API latency by 40% with Redis caching. Comfortable owning features end to end on AWS with Docker and Terraform."
+  base_summary: default
+
+  skill_groups:                 # every skill a tailored resume may list
+    - name: "Languages"
+      items: ["Python", "TypeScript", "JavaScript", "SQL"]
+    - name: "Backend"
+      items: ["FastAPI", "Node.js", "REST APIs", "PostgreSQL", "Redis"]
+    - name: "Frontend"
+      items: ["React", "Next.js", "Tailwind CSS"]
+    - name: "Cloud & DevOps"
+      items: ["AWS", "Docker", "Terraform", "CI/CD"]
+  base_skills:                  # the default lines, in order
+    - name: "Languages"
+      items: ["Python", "TypeScript", "JavaScript", "SQL"]
+    - name: "Backend"
+      items: ["FastAPI", "Node.js", "REST APIs", "PostgreSQL", "Redis"]
+    - name: "Frontend"
+      items: ["React", "Next.js", "Tailwind CSS"]
+    - name: "Cloud & DevOps"
+      items: ["AWS", "Docker", "Terraform", "CI/CD"]
+
+  experience:
+    - id: current
+      employer: "Example Tech Pvt. Ltd."
+      title: "Senior Software Engineer"
+      dates: "Jun 2022 -- Present"          # LaTeX: "--" renders as an en dash
+      location: "Bengaluru, India"
+      base: [platform, caching, cicd]       # bullets on the base resume, in order
+      bullets:                              # the bank: more bullets than fit on one page is fine
+        - id: platform
+          tags: [backend, frontend, python, react]
+          text: "Built a FastAPI + React platform used by 200+ internal users, owning design, delivery and on-call."
+        - id: caching
+          tags: [backend, performance]
+          text: "Introduced Redis caching and query tuning that cut p95 API latency by 40%."
+        - id: cicd
+          tags: [devops]
+          text: "Set up Docker-based CI/CD on AWS with Terraform for three services."
+        - id: llm_feature
+          tags: [ai, llm]
+          text: "Shipped an LLM-powered search feature with retrieval over internal documents."
+    - id: previous
+      employer: "Sample Software Co."
+      title: "Software Engineer"
+      dates: "Jan 2020 -- May 2022"
+      location: "Remote"
+      base: [web_apps, testing]
+      bullets:
+        - id: web_apps
+          tags: [frontend, react]
+          text: "Shipped customer-facing web apps in React and Node.js."
+        - id: testing
+          tags: [testing]
+          text: "Raised test coverage from 40% to 80% with Jest and Playwright."
+
+  projects:
+    base: [side_project]
+    items:
+      - id: side_project
+        name: "Example Open-Source Tool"
+        tech: "Python, FastAPI, PostgreSQL"
+        tags: [backend, python]
+        bullets:
+          - "Built and maintain an open-source API toolkit with 100+ GitHub stars."

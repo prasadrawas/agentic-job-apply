@@ -1,0 +1,114 @@
+% ATS-Friendly Resume Template - 2026 Tech Job Market Standard
+% Rendered by src/resume/render.ts from profile.yaml (resume section). Edit layout here, content in profile.yaml.
+% Standards: Single column, zero tables, zero graphics, machine-readable typography, 100% ATS parse rate
+
+\documentclass[11pt,a4paper]{article}
+
+% Margins
+\usepackage[top=0.38in, bottom=0.38in, left=0.55in, right=0.55in]{geometry}
+
+% Encoding & Typography
+\usepackage{iftex}
+\ifXeTeX
+  % Tectonic/XeTeX: same Latin Modern look, but no fi/ff/ffi ligature glyphs (ATS text stays plain).
+  \usepackage{fontspec}
+  \setmainfont{lmroman10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Ligatures={NoCommon}]
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{microtype}
+  \DisableLigatures{encoding = *, family = *}
+\fi
+
+% ATS: never split words across lines ("Post-greSQL" breaks keyword matching).
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+% Spacing & Lists
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+% Hyperlink styling - ATS safe, no colored boxes
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    pdfborder={0 0 0}
+}
+
+% No page numbers (ATS best practice)
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section heading format
+\titleformat{\section}
+  {\vspace{0.35em}\large\bfseries\uppercase}
+  {}
+  {0em}
+  {}
+  [\vspace{0.1em}\hrule]
+
+\titlespacing*{\section}{0pt}{0.25em}{0.3em}
+
+% Tight bullet lists
+\setlist[itemize]{
+  topsep=1.0pt,
+  itemsep=0.7pt,
+  parsep=0pt,
+  leftmargin=1.35em,
+  label=\textbullet
+}
+
+% Custom commands
+\newcommand{\resumename}[1]{{\LARGE\bfseries #1}}
+\newcommand{\jobtitle}[4]{%
+  {\textbf{#1} \hfill #2}\\%
+  {\textit{#3} \hfill #4}%
+  \vspace{0.12em}%
+}
+\newcommand{\projecttitle}[2]{%
+  {\textbf{#1}}\\%
+  {\small\textit{Technologies: #2}}%
+  \vspace{0.12em}%
+}
+\newcommand{\edutitle}[4]{%
+  {\textbf{#1} \hfill #2}\\%
+  {\textit{#3} \hfill #4}%
+  \vspace{0.12em}%
+}
+
+\begin{document}
+
+% ===== HEADER =====
+\begin{center}
+  \resumename{<<NAME>>}\\[0.2em]
+  <<CONTACT_LINE>>\\[0.12em]
+  <<LINKS_LINE>>
+\end{center}
+
+% ===== SUMMARY =====
+\section{Summary}
+<<SUMMARY>>
+
+% ===== TECHNICAL SKILLS =====
+\section{Technical Skills}
+<<SKILLS>>
+
+% ===== WORK EXPERIENCE =====
+\section{Work Experience}
+<<EXPERIENCE>>
+
+% ===== FEATURED PROJECTS =====
+\section{Featured Projects}
+<<PROJECTS>>
+
+% ===== EDUCATION =====
+\section{Education}
+<<EDUCATION>>
+
+\end{document}
